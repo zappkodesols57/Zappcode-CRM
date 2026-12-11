@@ -1,0 +1,28 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django
+/media/
+/staticfiles/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors / Office lock files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*
+
+# Local AI helper files
+.ai/
