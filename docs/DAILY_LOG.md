@@ -16,13 +16,13 @@ Newest day on top. Dates in DD/MM/YYYY.
 4. **TenantModel** — `apps/core/models.py`. Every business table must extend this. It adds `org`, `created_at`, `updated_at`, `created_by`. `Model.objects` shows **only the current org's rows**; with no org set it shows **nothing** (safe by default). `Model.all_objects` = all rows (admin only).
 5. **Branch** — first tenant table (name unique inside one org).
 6. **Minimal User** — custom user with email login and `org`. (Roles come in P1-04.)
-7. **Tenant middleware** — `apps/core/middleware.py`. Finds the org of each request from: subdomain (`org-a.localhost:8000`) → header `X-Org-Slug` → session. Unknown org → 404, inactive org → 403.
+7. **Tenant middleware** — `apps/core/middleware.py`. Finds the org of each request from: subdomain (`org-a.localhost:8000`) → header `X-Org-Slug` (platform admins only) → session. Unknown org → 404, inactive org → 403, user from another org → 403, not logged in → no org.
 8. **Tests written** — `tests/tenancy/test_middleware.py`, `tests/isolation/test_tenant_manager.py` (2 orgs, checks Org A can't see Org B).
 9. **Docs updated** — `Local_Setup.md`, `Data_Dictionary.md`, new `docs/features/tenancy.md`.
 
 ### Not done yet / open
 - Tests are **written but not run** (need `.env` with local DB login first).
-- **Security fix pending:** a logged-in user of Org A should get 403 if they ask for Org B (header/subdomain). Proposed, waiting for approval.
+- ✅ **Security fix done (later same day):** middleware now checks membership — Org A user asking for Org B → 403; not logged in → no org/tenant data; `X-Org-Slug` header works only for platform admins.
 - RLS policies in PostgreSQL + DB roles + `@tenant_task` → next task (P1-01 point 3).
 
 ### How to use it in your code (rule for both devs)
