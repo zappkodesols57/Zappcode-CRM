@@ -1,6 +1,26 @@
 # Local Setup (Developer Machine)
 
-> **Status: Skeleton.** Exact commands are confirmed in Week 1 (Phase 0) when the code repo is created. Update this file in the same PR.
+> **Status: Phase 0 skeleton in repo (11/12/2026).** Sections 2a/2b are confirmed; `setup_db_roles`, `loadpacks` and `create_demo_org` in section 2 arrive with later sub-modules (P1-01 pt 3, P1-31).
+
+## 2a. Confirmed today — Docker (team default)
+```bash
+cp .env.example .env          # set SECRET_KEY; DATABASE_URL is overridden inside compose
+docker compose up -d db redis # PostgreSQL 16 + Redis 7
+uv sync
+uv run python manage.py migrate   # creates tables + seeds 4 plans (FREE/STANDARD/PRO/ENTERPRISE)
+uv run python manage.py createsuperuser
+uv run python manage.py runserver
+```
+
+## 2b. Confirmed today — Windows without Docker (local PostgreSQL service)
+1. Use the installed PostgreSQL service (e.g. `postgresql-x64-17`). In `psql` as `postgres`:
+   ```sql
+   CREATE ROLE crm_app LOGIN PASSWORD '<pwd>' CREATEDB;   -- CREATEDB needed by pytest
+   CREATE DATABASE crm OWNER crm_app;
+   ```
+2. `.env`: `DATABASE_URL=postgres://crm_app:<pwd>@localhost:5432/crm`.
+3. Same commands as 2a from `uv sync` on. Redis is only needed once Celery tasks exist.
+4. Tests: `uv run pytest` (creates `test_crm`; `--reuse-db` is on by default, use `--create-db` after model changes).
 
 ## 1. Prerequisites
 | Tool | Version |
