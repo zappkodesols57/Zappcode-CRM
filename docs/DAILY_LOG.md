@@ -21,7 +21,7 @@ Newest day on top. Dates in DD/MM/YYYY.
 9. **Docs updated** — `Local_Setup.md`, `Data_Dictionary.md`, new `docs/features/tenancy.md`.
 
 ### Not done yet / open
-- Tests are **written but not run** (need `.env` with local DB login first).
+- ✅ **Tests run: 17 / 17 passed** (`uv run pytest -v --create-db`, local PostgreSQL 18, database `zappcode_crm`).
 - ✅ **Security fix done (later same day):** middleware now checks membership — Org A user asking for Org B → 403; not logged in → no org/tenant data; `X-Org-Slug` header works only for platform admins.
 - RLS policies in PostgreSQL + DB roles + `@tenant_task` → next task (P1-01 point 3).
 
