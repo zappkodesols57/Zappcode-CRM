@@ -41,8 +41,10 @@
 | industry_pack | varchar(32) | yes | e.g. `healthcare` (informational only) |
 | plan_id | uuid FK | no | |
 | entitlements | jsonb | no | effective limits (plan defaults + overrides) |
-| is_active | bool | no | inactive → middleware blocks access |
+| is_active | bool | no | inactive → middleware blocks access (HTTP 403) |
 | created_at / updated_at | timestamptz | no | |
+
+> **Built (P1-01, 11/12/2026):** `tenancy_plan` + `tenancy_organization` as above; migration `tenancy/0002_seed_plans` seeds the 4 plans with starting `default_entitlements` (final limits in P1-03). `tenancy_branch` built with the base columns + fields in §2; unique `(org_id, name)`.
 
 ### `plugins_plugindefinition`
 | Column | Type | Null | Notes |
@@ -108,6 +110,8 @@
 | reports_to_id | uuid FK self | yes | team hierarchy |
 | is_active, is_platform_admin | bool | no | |
 | last_login | timestamptz | yes | |
+
+> **Built (P1-01, 11/12/2026):** `id, org_id, email, phone, full_name, password, is_active, is_staff, is_superuser, is_platform_admin, last_login, date_joined` (+ Django `groups` / `user_permissions` links). `role_id`, `reports_to_id` are added by RBAC (P1-04).
 
 ### `tenancy_userbranch`
 | Column | Type | Null | Notes |
